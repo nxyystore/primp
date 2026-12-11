@@ -1,0 +1,24 @@
+{
+  "name": "primp-node-darwin-x64",
+  "version": "0.1.1",
+  "description": "HTTP client with browser impersonation (Node.js bindings for primp) - macOS x64 binary",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxyystore/primp.git",
+    "directory": "crates/primp-node"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "main": "primp-node.darwin-x64.node",
+  "files": [
+    "primp-node.darwin-x64.node"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

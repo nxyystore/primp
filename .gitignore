@@ -1,6 +1,12 @@
 # Rust build artifacts
 /target
 
+# Node native addons
+*.node
+
+# Node dependencies
+node_modules/
+
 # Backup files
 *.rs.bk
 
@@ -15,3 +21,6 @@
 
 # Python virtualenv
 .venv/
+
+# local npm credential
+.primp-npm-token

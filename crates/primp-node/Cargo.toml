@@ -1,0 +1,37 @@
+[package]
+name = "primp-node"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "HTTP client with browser impersonation (Node.js bindings)"
+authors = ["nxyystore"]
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi = { version = "3", features = [
+    "napi10",
+    "serde-json",
+    "object_indexmap",
+    "tokio",
+    "async",
+    "tokio_rt",
+    "node_version_detect",
+    "experimental",
+] }
+napi-derive = { version = "3", features = ["type-def"] }
+primp = { path = "../primp", features = ["hickory-dns"] }
+anyhow = "1"
+rand = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "fs"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+encoding_rs = "0.8"
+mime = "0.3"
+indexmap = { version = "2", features = ["serde"] }
+serde_json = "1"
+url = "2"
+
+[build-dependencies]
+napi-build = "2"

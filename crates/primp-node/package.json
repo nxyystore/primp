@@ -1,0 +1,71 @@
+{
+  "name": "primp-node",
+  "version": "0.1.1",
+  "description": "HTTP client with browser impersonation (Node.js bindings for primp)",
+  "keywords": [
+    "http",
+    "http-client",
+    "request",
+    "impersonate",
+    "browser",
+    "curl"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxyystore/primp.git",
+    "directory": "crates/primp-node"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "require": "./index.js",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "napi": {
+    "binaryName": "primp-node",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "aarch64-unknown-linux-musl"
+    ]
+  },
+  "scripts": {
+    "build": "napi build --platform --release --binary-only",
+    "build:debug": "napi build --platform --binary-only",
+    "test": "node test.js",
+    "artifacts": "napi artifacts",
+    "version": "napi version",
+    "prepublishOnly": "napi prepublish -t npm --no-gh-release"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.0.0"
+  },
+  "optionalDependencies": {
+    "primp-node-win32-x64-msvc": "0.1.0",
+    "primp-node-win32-arm64-msvc": "0.1.0",
+    "primp-node-darwin-x64": "0.1.0",
+    "primp-node-darwin-arm64": "0.1.0",
+    "primp-node-linux-x64-gnu": "0.1.0",
+    "primp-node-linux-arm64-gnu": "0.1.0",
+    "primp-node-linux-x64-musl": "0.1.0",
+    "primp-node-linux-arm64-musl": "0.1.0"
+  }
+}

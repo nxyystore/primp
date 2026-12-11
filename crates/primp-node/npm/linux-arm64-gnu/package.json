@@ -1,0 +1,27 @@
+{
+  "name": "primp-node-linux-arm64-gnu",
+  "version": "0.1.1",
+  "description": "HTTP client with browser impersonation (Node.js bindings for primp) - Linux arm64 glibc binary",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxyystore/primp.git",
+    "directory": "crates/primp-node"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "main": "primp-node.linux-arm64-gnu.node",
+  "files": [
+    "primp-node.linux-arm64-gnu.node"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

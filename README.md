@@ -39,6 +39,40 @@ resp = client.get("https://tls.peet.ws/api/all")
 print(resp.text)
 ```
 
+### 🟩 Node.js → [/crates/primp-node](./crates/primp-node)
+
+Native addon (NAPI-RS). Binaries ship as per-platform packages pulled in through
+`optionalDependencies`, so a plain install fetches one small binary:
+
+```bash
+npm install primp-node
+```
+
+Supported: `win32-x64`, `win32-arm64`, `darwin-x64`, `darwin-arm64`, `linux-x64`
+(glibc/musl), `linux-arm64` (glibc/musl). Requires Node.js 20 or newer. Build
+locally instead:
+
+```bash
+cd crates/primp-node
+cargo build --release
+cp ../../target/release/primp_node.dll ./primp-node.node   # Windows; use .so/.dylib elsewhere
+node -e "const m=require('.'); const c=new m.Client({ impersonate: 'chrome_146' }); c.get('https://tls.peet.ws/api/all').then(r=>console.log(r.text()))"
+```
+
+```js
+const { Client } = require('primp-node');
+const client = new Client({ impersonate: 'chrome_146' });
+const res = await client.get('https://tls.peet.ws/api/all');
+console.log(res.status, res.text());
+```
+
+TypeScript typings ship with the package, so the same import works from ESM and
+type-checks under `node16`/`nodenext` and `bundler` resolution:
+
+```ts
+import { Client, Response } from 'primp-node';
+```
+
 ## Browser profiles
 
 | Browser | Profiles |

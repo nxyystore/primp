@@ -5,6 +5,7 @@ members = [
     "crates/primp-rustls/rustls",
     "crates/primp-h2",
     "crates/primp-python",
+    "crates/primp-node",
 ]
 
 [profile.release]

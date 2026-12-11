@@ -1,0 +1,133 @@
+name: node
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'node-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: node-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+          - target: aarch64-pc-windows-msvc
+            os: windows-latest
+          - target: x86_64-apple-darwin
+            os: macos-15-intel
+          - target: aarch64-apple-darwin
+            os: macos-15
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-22.04
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-24.04-arm
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-22.04
+            musl: true
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+            musl: true
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # musl-tools bundles the musl-gcc that matches the runner's own
+      # architecture, so each musl leg builds natively.
+      - name: Install musl toolchain
+        if: matrix.musl
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - run: npm install
+        working-directory: crates/primp-node
+
+      - name: Build addon
+        working-directory: crates/primp-node
+        shell: bash
+        run: |
+          TARGET="${{ matrix.target }}"
+          TARGET_ENV="${TARGET//-/_}"
+          if [ "${{ matrix.musl }}" = "true" ]; then
+            # aws-lc-rs compiles C, so the musl targets need an explicit C toolchain.
+            export "CC_${TARGET_ENV}=musl-gcc"
+            export "CARGO_TARGET_${TARGET_ENV^^}_LINKER=musl-gcc"
+          fi
+          npm run build -- --target "$TARGET"
+
+      - name: Smoke test loader
+        working-directory: crates/primp-node
+        run: node -e "const m = require('./'); if (typeof m.Client !== 'function') process.exit(1); console.log('loaded', process.platform, process.arch);"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bindings-${{ matrix.target }}
+          path: crates/primp-node/primp-node.*.node
+          if-no-files-found: error
+
+  publish:
+    name: publish
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/node-v')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      # Exchanged for a short-lived npm token through trusted publishing.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Trusted publishing needs npm >= 11.5.1, which the npm bundled with
+      # Node 22 is not.
+      - name: Upgrade npm
+        run: |
+          npm install --global npm@latest
+          npm --version
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - run: npm install
+        working-directory: crates/primp-node
+
+      # `napi artifacts` scans the crate directory itself and fails if any
+      # configured target is absent, which is what we want before a release.
+      - uses: actions/download-artifact@v4
+        with:
+          path: crates/primp-node
+          merge-multiple: true
+
+      - name: Collect binaries
+        working-directory: crates/primp-node
+        run: npx napi artifacts --npm-dir npm --output-dir .
+
+      # `prepublishOnly` runs `napi prepublish`, which syncs the platform
+      # package versions, repins the optionalDependencies and publishes each
+      # platform package before npm publishes the root tarball. Every one of
+      # those publishes authenticates with its own OIDC exchange, so no npm
+      # token is stored in the repository.
+      - name: Publish primp-node and platform packages
+        working-directory: crates/primp-node
+        run: npm publish --access public --provenance

@@ -1,0 +1,24 @@
+{
+  "name": "primp-node-win32-x64-msvc",
+  "version": "0.1.1",
+  "description": "HTTP client with browser impersonation (Node.js bindings for primp) - Windows x64 binary",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxyystore/primp.git",
+    "directory": "crates/primp-node"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "main": "primp-node.win32-x64-msvc.node",
+  "files": [
+    "primp-node.win32-x64-msvc.node"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
