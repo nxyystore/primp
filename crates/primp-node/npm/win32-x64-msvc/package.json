@@ -1,6 +1,6 @@
 {
   "name": "primp-node-win32-x64-msvc",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "HTTP client with browser impersonation (Node.js bindings for primp) - Windows x64 binary",
   "license": "MIT",
   "repository": {

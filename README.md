@@ -48,9 +48,9 @@ Native addon (NAPI-RS). Binaries ship as per-platform packages pulled in through
 npm install primp-node
 ```
 
-Supported: `win32-x64`, `win32-arm64`, `darwin-x64`, `darwin-arm64`, `linux-x64`
-(glibc/musl), `linux-arm64` (glibc/musl). Requires Node.js 20 or newer. Build
-locally instead:
+Supported: `win32-x64`, `darwin-x64`, `darwin-arm64`, `linux-x64` (glibc) and
+`linux-arm64` (glibc). Alpine/musl and Windows on ARM are not built yet. Requires
+Node.js 20 or newer. Build locally instead:
 
 ```bash
 cd crates/primp-node

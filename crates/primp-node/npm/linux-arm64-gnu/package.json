@@ -1,6 +1,6 @@
 {
   "name": "primp-node-linux-arm64-gnu",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "HTTP client with browser impersonation (Node.js bindings for primp) - Linux arm64 glibc binary",
   "license": "MIT",
   "repository": {
